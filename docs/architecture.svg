@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="980" viewBox="0 0 1500 980" role="img" aria-labelledby="title desc">
+  <title id="title">ShopLedger application architecture</title>
+  <desc id="desc">Browser UI, Express server, routers, library modules and JSON data store, with numbered order placement and invoice flows.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#52637a"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#172b4d}
+      .title{font-size:25px;font-weight:700}.subtitle{font-size:14px;fill:#52637a}
+      .head{font-size:16px;font-weight:700}.label{font-size:14px;font-weight:700}.body{font-size:13px}.small{font-size:12px}
+      .panel{fill:#f7f9fc;stroke:#a9b7c9;stroke-width:1.5}.box{fill:#fff;stroke:#8293a8;stroke-width:1.3}
+      .accent{fill:#fff0df;stroke:#de7a24;stroke-width:2.3}.server{fill:#e8f1ff;stroke:#5279ad;stroke-width:1.8}
+      .data{fill:#e9f7ee;stroke:#559269;stroke-width:1.7}.flow{fill:#fff;stroke:#c3cedb;stroke-width:1.2}
+      .line{fill:none;stroke:#52637a;stroke-width:1.7;marker-end:url(#arrow)}
+      .dash{fill:none;stroke:#7f8da0;stroke-width:1.4;stroke-dasharray:6 5;marker-end:url(#arrow)}
+      .num{fill:#315f9b}.numtext{fill:#fff;font-size:13px;font-weight:700;text-anchor:middle}
+    </style>
+  </defs>
+  <rect width="1500" height="980" fill="#fff"/>
+  <text x="28" y="38" class="title">ShopLedger · application architecture</text>
+  <text x="28" y="62" class="subtitle">Static map from the source archive · browser POS, Express API, business modules and JSON persistence</text>
+
+  <!-- Main architecture columns -->
+  <rect x="25" y="85" width="245" height="510" rx="12" class="panel"/>
+  <text x="42" y="113" class="head">Browser UI · public/</text>
+  <rect x="42" y="132" width="211" height="70" rx="8" class="box"/>
+  <text x="56" y="158" class="label">index.html</text><text x="56" y="181" class="body">POS · order history · Khata · audit</text>
+  <rect x="42" y="215" width="211" height="76" rx="8" class="box"/>
+  <text x="56" y="241" class="label">js/app.js</text><text x="56" y="263" class="body">XHR GET/POST · render · submit</text><text x="56" y="281" class="small">place button sends /api/orders</text>
+  <rect x="42" y="304" width="211" height="58" rx="8" class="box"/>
+  <text x="56" y="330" class="label">css/style.css</text><text x="56" y="350" class="body">visual layout and styling</text>
+  <text x="42" y="399" class="small">Calls browser-relative API endpoints;</text>
+  <text x="42" y="418" class="small">server also serves the printable invoice.</text>
+  <rect x="42" y="455" width="211" height="88" rx="8" class="box"/>
+  <text x="56" y="480" class="label">UI surfaces</text><text x="56" y="503" class="body">Catalog/cart · orders · balances</text><text x="56" y="524" class="body">stock · GST reconciliation</text>
+
+  <rect x="295" y="85" width="225" height="510" rx="12" class="panel"/>
+  <text x="312" y="113" class="head">Express app</text>
+  <rect x="312" y="132" width="191" height="100" rx="8" class="server"/>
+  <text x="327" y="158" class="label">server.js</text><text x="327" y="181" class="body">JSON body parser</text><text x="327" y="201" class="body">serves public/ + mounts routers</text><text x="327" y="220" class="small">listens on config.port</text>
+  <rect x="312" y="251" width="191" height="96" rx="8" class="box"/>
+  <text x="327" y="277" class="label">Invoice endpoint</text><text x="327" y="300" class="body">GET /orders/:id/invoice</text><text x="327" y="321" class="small">orders.get → invoice.render</text><text x="327" y="339" class="small">returns printable HTML</text>
+  <rect x="312" y="376" width="191" height="82" rx="8" class="box"/>
+  <text x="327" y="402" class="label">API mount point</text><text x="327" y="425" class="body">all route files mounted at /api</text><text x="327" y="446" class="small">static UI and API share origin</text>
+  <rect x="312" y="477" width="191" height="67" rx="8" class="box"/>
+  <text x="327" y="503" class="label">config.js</text><text x="327" y="526" class="body">shop · tax · coupons · stock defaults</text>
+
+  <rect x="545" y="85" width="270" height="510" rx="12" class="panel"/>
+  <text x="562" y="113" class="head">Routers · routes/</text>
+  <rect x="562" y="132" width="236" height="81" rx="8" class="box"/>
+  <text x="577" y="157" class="label">orders.js</text><text x="577" y="179" class="body">GET/POST /orders · cancel</text><text x="577" y="199" class="small">checkout and order lifecycle</text>
+  <rect x="562" y="224" width="236" height="72" rx="8" class="box"/>
+  <text x="577" y="250" class="label">products.js</text><text x="577" y="273" class="body">GET /products · /coupons</text>
+  <rect x="562" y="307" width="236" height="72" rx="8" class="box"/>
+  <text x="577" y="333" class="label">customers.js</text><text x="577" y="356" class="body">GET /customers · settle</text>
+  <rect x="562" y="390" width="236" height="96" rx="8" class="box"/>
+  <text x="577" y="416" class="label">reports.js</text><text x="577" y="439" class="body">dashboard · GST reconciliation</text><text x="577" y="459" class="body">pricing preview · admin export</text><text x="577" y="478" class="small">/api/pricing/preview</text>
+  <text x="562" y="526" class="small">Routers call lib/ modules and store.js.</text>
+
+  <rect x="840" y="85" width="345" height="510" rx="12" class="panel"/>
+  <text x="857" y="113" class="head">Business modules · lib/</text>
+  <rect x="857" y="132" width="148" height="62" rx="8" class="box"/><text x="869" y="157" class="label">coupons.js</text><text x="869" y="179" class="small">validate · calculateDiscount</text>
+  <rect x="1018" y="132" width="150" height="62" rx="8" class="box"/><text x="1030" y="157" class="label">dates.js</text><text x="1030" y="179" class="small">today · date keys · fiscal year</text>
+  <rect x="857" y="205" width="148" height="62" rx="8" class="box"/><text x="869" y="230" class="label">inventory.js</text><text x="869" y="252" class="small">find · check · reserve/release</text>
+  <rect x="1018" y="205" width="150" height="62" rx="8" class="accent"/><text x="1030" y="230" class="label">invoice.js</text><text x="1030" y="252" class="small">computeInvoiceFigures · render</text>
+  <rect x="857" y="278" width="148" height="62" rx="8" class="box"/><text x="869" y="303" class="label">ledger.js</text><text x="869" y="325" class="small">Khata balances · settlements</text>
+  <rect x="1018" y="278" width="150" height="62" rx="8" class="box"/><text x="1030" y="303" class="label">orders.js</text><text x="1030" y="325" class="small">add · get · cancel · list</text>
+  <rect x="857" y="351" width="148" height="62" rx="8" class="box"/><text x="869" y="376" class="label">pricing.js</text><text x="869" y="398" class="small">subtotal · computeTotals</text>
+  <rect x="1018" y="351" width="150" height="62" rx="8" class="box"/><text x="1030" y="376" class="label">reports.js</text><text x="1030" y="398" class="small">dashboard · GST compare</text>
+  <rect x="857" y="424" width="148" height="62" rx="8" class="box"/><text x="869" y="449" class="label">store.js</text><text x="869" y="471" class="small">read · write · appendAudit</text>
+  <rect x="1018" y="424" width="150" height="62" rx="8" class="box"/><text x="1030" y="449" class="label">tax.js</text><text x="1030" y="471" class="small">HSN rate · CGST/SGST split</text>
+  <text x="857" y="522" class="small">Invoice is highlighted; it does not import tax.js.</text>
+  <text x="857" y="543" class="small">Checkout pricing does call tax.js.</text>
+
+  <rect x="1210" y="85" width="265" height="510" rx="12" class="panel"/>
+  <text x="1227" y="113" class="head">Configuration &amp; persistence</text>
+  <rect x="1227" y="140" width="231" height="116" rx="8" class="box"/>
+  <text x="1242" y="167" class="label">config.js</text><text x="1242" y="190" class="body">port and shop identity</text><text x="1242" y="211" class="body">GST fallback + HSN slabs</text><text x="1242" y="232" class="body">coupon rules + stock defaults</text>
+  <rect x="1227" y="310" width="231" height="130" rx="8" class="data"/>
+  <text x="1242" y="338" class="label">data/db.json</text><text x="1242" y="362" class="body">products · customers · orders</text><text x="1242" y="384" class="body">settlements · auditLog</text><text x="1242" y="408" class="small">store.read/write serializes the</text><text x="1242" y="427" class="small">whole JSON document synchronously</text>
+  <rect x="1227" y="475" width="231" height="68" rx="8" class="box"/>
+  <text x="1242" y="501" class="label">package.json</text><text x="1242" y="524" class="body">Express 4 · body-parser 1</text>
+
+  <!-- Architecture connections -->
+  <path d="M270 255 L295 255" class="line"/><text x="272" y="243" class="small">HTTP</text>
+  <path d="M520 415 L545 415" class="line"/><text x="520" y="403" class="small">mount</text>
+  <path d="M815 415 L840 415" class="line"/>
+  <path d="M1185 500 L1227 390" class="dash"/>
+  <path d="M503 508 L1227 198" class="dash"/>
+
+  <!-- Numbered order and invoice flows -->
+  <rect x="25" y="620" width="1450" height="326" rx="12" class="panel"/>
+  <text x="43" y="651" class="head">Request flows · numbered checkout sequence</text>
+  <text x="43" y="675" class="subtitle">Order placement: browser → POST /api/orders → route and lib calls → JSON persistence → 201 response</text>
+
+  <g>
+    <rect x="43" y="697" width="445" height="55" rx="8" class="flow"/><circle cx="66" cy="724" r="14" class="num"/><text x="66" y="729" class="numtext">1</text><text x="90" y="720" class="body">public/js/app.js · place handler gathers cart, customer,</text><text x="90" y="740" class="body">payment mode, status and coupon; POST /api/orders</text>
+    <rect x="514" y="697" width="445" height="55" rx="8" class="flow"/><circle cx="537" cy="724" r="14" class="num"/><text x="537" y="729" class="numtext">2</text><text x="561" y="720" class="body">routes/orders.js · find product, copy trusted price/HSN,</text><text x="561" y="740" class="body">parse quantity; inventory.check validates stock</text>
+    <rect x="985" y="697" width="445" height="55" rx="8" class="flow"/><circle cx="1008" cy="724" r="14" class="num"/><text x="1008" y="729" class="numtext">3</text><text x="1032" y="720" class="body">pricing.subtotal → coupons.normalizeCode/validate</text><text x="1032" y="740" class="body">→ pricing.computeTotals → tax.getRateForItem</text>
+
+    <rect x="43" y="766" width="445" height="55" rx="8" class="flow"/><circle cx="66" cy="793" r="14" class="num"/><text x="66" y="798" class="numtext">6</text><text x="90" y="789" class="body">store.appendAudit → store.write persists all changes</text><text x="90" y="809" class="body">to data/db.json; route returns HTTP 201 + order</text>
+    <rect x="514" y="766" width="445" height="55" rx="8" class="flow"/><circle cx="537" cy="793" r="14" class="num"/><text x="537" y="798" class="numtext">5</text><text x="561" y="789" class="body">inventory.reserve deducts physical stock;</text><text x="561" y="809" class="body">orders.add assigns ID and appends the order</text>
+    <rect x="985" y="766" width="445" height="55" rx="8" class="flow"/><circle cx="1008" cy="793" r="14" class="num"/><text x="1008" y="798" class="numtext">4</text><text x="1032" y="789" class="body">For Khata: ledger.chargeOrderToKhata checks limit</text><text x="1032" y="809" class="body">and increments the customer’s billed balance</text>
+  </g>
+  <path d="M488 725 L514 725" class="line"/><path d="M959 725 L985 725" class="line"/><path d="M1430 752 C1460 752 1460 793 1430 793" class="line"/>
+  <path d="M985 794 L959 794" class="line"/><path d="M514 794 L488 794" class="line"/>
+
+  <rect x="43" y="844" width="918" height="73" rx="8" class="accent"/>
+  <text x="62" y="872" class="label">Printable invoice path · GET /orders/:id/invoice</text>
+  <text x="62" y="895" class="body">server.js → orders.get → invoice.render → computeInvoiceFigures → HTML/print</text>
+  <text x="62" y="912" class="small">Recalculates figures separately from checkout totals; reconciliation reports variance.</text>
+  <rect x="985" y="844" width="445" height="73" rx="8" class="box"/>
+  <text x="1002" y="870" class="label">Legend</text>
+  <rect x="1002" y="883" width="18" height="18" rx="3" class="accent"/><text x="1028" y="898" class="body">Ticket focus: lib/invoice.js</text>
+  <rect x="1230" y="883" width="18" height="18" rx="3" class="data"/><text x="1256" y="898" class="body">JSON persistence</text>
+
+  <text x="43" y="966" class="small">Note: lib/tax.js belongs to checkout pricing; invoice.js uses config.tax.defaultRate directly and does not call tax.js.</text>
+</svg>
